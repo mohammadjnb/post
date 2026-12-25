@@ -1,0 +1,134 @@
+export async function getData(url){
+    try{
+        const response = await fetch(url);
+        if (!response.ok){
+            throw new Error(`HTTP ERROR :${response.status}`);
+            
+        };
+    
+        const data = await response.json();
+        console.log(data)
+        return data.posts ;
+    }
+    catch(error){
+        console.error("failed to fetch posts",error);
+        return [];
+    }
+};
+
+function postTagsRender(post ,postTags){
+    post.tags.forEach((tag)=>{
+            const postTag = document.createElement("p");
+            postTags.appendChild(postTag)
+            postTag.className = "m-4 post-tag"
+            postTag.textContent = `#${tag}`
+        });
+};
+
+// render post card's function 
+
+export async function renderPostCards(url){
+    const posts = await getData(url);
+    const htmlContainer = document.querySelector("#posts");
+    htmlContainer.innerHTML = "";
+
+    posts.forEach((post) =>{
+        const postCard = document.createElement("div")
+        htmlContainer.appendChild(postCard)
+        postCard.className = "m-16 p-8 post-card"
+        
+        const postContainer = document.createElement("div");
+        const postTitle = document.createElement("h2");
+        const postBody = document.createElement("p");
+        const postTags = document.createElement("div");
+        const postReactions = document.createElement("div");
+
+        postCard.append(postContainer , postReactions);
+        postContainer.append(postTitle , postBody , postTags);
+
+        postTitle.textContent = post.title ;
+        postBody.textContent = post.body ;
+        postBody.id = `${post.id}-post-body`;
+
+        postTitle.className = "m-8 post-title" ;
+        postBody.className = "m-8 post-body clamped" ;
+        postTags.className = "m-8 post-tags" ;
+        postReactions.className = "m-8 post-reaction" ;
+
+        const postLikes = document.createElement("button");
+        const postDisLikes = document.createElement("button");
+        const postViews = document.createElement("div")
+        postReactions.append(postLikes , postDisLikes , postViews);
+
+        postLikes.id = `${post.id}-like-button`;
+        postDisLikes.id = `${post.id}-dislike-button`;
+        postDisLikes.className = "dislike-button m-8";
+        postLikes.className = "like-button m-8";
+        postViews.className = "m-8 post-views"
+
+        const likeIcon = document.createElement("img");
+        const disLikeIcon = document.createElement("img");
+        const likeQuantity = document.createElement("p") ;
+        const disLikeQuantity = document.createElement("p");
+        const viewIcon = document.createElement("img");
+        const viewQuantity = document.createElement("p");
+
+        postViews.append(viewIcon , viewQuantity)
+        postLikes.append(likeIcon , likeQuantity);
+        postDisLikes.append(disLikeIcon , disLikeQuantity);
+
+        likeIcon.className = "m-4 icon";
+        disLikeIcon.className = "m-4 icon";
+        likeIcon.src = "./assets/icons/like.svg"
+        disLikeIcon.src = "./assets/icons/dislike.svg"
+        likeQuantity.className = "m-4";
+        disLikeQuantity.className = "m-4";
+        likeQuantity.textContent = post.reactions.likes;
+        disLikeQuantity.textContent = post.reactions.dislikes;
+
+        viewIcon.src = "./assets/icons/views.svg";
+        viewIcon.className = "icon m-4";
+        viewQuantity.className = "m-4 view-quantity";
+        viewQuantity.textContent = post.views ;
+
+        postTagsRender(post , postTags)
+    });
+};
+
+// post finder 
+
+async function postFinder(url , selector , id){
+    const posts = await getData(url);
+    const post = posts.find((post)=> {
+        return post.id + id === selector;
+    });
+    return post;
+};
+
+// clamped post body add event listener
+
+export async function calmpPostBodyAEL(url){
+    const postCard = document.querySelector("#posts");
+    postCard.addEventListener("click" , async (event)=>{
+        const postBody =  event.target.closest(".post-body");
+        if (!postBody) return;
+        const post = await postFinder(url , postBody.id , "-post-body");
+        const postDetail = document.getElementById("post-detail");
+        postDetail.classList.remove("display-none")
+        
+        const postTitle = document.getElementById("title");
+        const postBodyDetail = document.getElementById("post-body");
+        const postTags = document.getElementById("post-tags");
+        const likeQuantity = document.getElementById("like-quantity");
+        const disLikeQuantity = document.getElementById("dislike-quantity");
+        const viewQuantity = document.getElementById("view-quantity")
+
+        postTitle.textContent = post.title;
+        postBodyDetail.textContent = post.body;
+        postTagsRender(post , postTags);
+        likeQuantity.textContent = post.reactions.likes;
+        disLikeQuantity.textContent = post.reactions.dislikes;
+        viewQuantity.textContent = post.views
+    });
+};
+

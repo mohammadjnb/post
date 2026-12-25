@@ -1,0 +1,45 @@
+<html lang="eng" dir="ltr">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <title>post's</title>
+        <link rel="stylesheet" href="./css/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+        <script type="module" src="./js/app.js" defer></script>
+    </head>
+    <body>
+        <main>
+            <section id="post-detail" class="display-none p-16">
+                <button id="close-button">
+                    <img src="./assets/icons/close.svg" alt="close" class="close-icon">
+                </button>
+                <div id="profile">
+                    <img src="" alt="" class="profile-pic">
+                    <p class="user-id"></p>
+                </div>
+                <div class="post-detail-container m-8 p-8">
+                    <h2 class="title" id="title"></h2>
+                    <p class="post-body" id="post-body"></p>
+                    <div class="post-tags" id="post-tags"></div>
+                    <div class="post-reaction">
+                        <button class="like-button">
+                            <img src="./assets/icons/like.svg" alt="like" class="icon">
+                            <p id="like-quantity"></p>
+                        </button>
+                        <button class="dislike-button">
+                            <img src="./assets/icons/dislike.svg" alt="dislike" class="icon">
+                            <p id="dislike-quantity"></p>
+                        </button>
+                        <div class="post-views">
+                            <img src="./assets/icons/views.svg" alt="view" class="icon">
+                            <p id="view-quantity"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="posts"></section>
+        </main>
+    </body>
+</html>
