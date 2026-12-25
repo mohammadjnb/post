@@ -37,6 +37,14 @@ body{
     background-color: var(--bg);
     font-family: "Poppins", sans-serif;
 }
+.icon{
+    width: 20px;
+    height: 20px;
+}
+.icon-l{
+    width: 30px;
+    height: 30px;
+}
 /* post section css */
 #posts{
     display: grid;
@@ -51,10 +59,6 @@ body{
 h2{
     color: var(--title);
 }
-.icon{
-    width: 20px;
-    height: 20px;
-}
 .post-reaction,
 .post-views{
     display: flex;
@@ -68,6 +72,7 @@ h2{
     color: var(--accent);
     border: none;
     font-size: 13px;
+    border-radius: 5px;
 }
 .post-tags{
     display: flex;
@@ -81,6 +86,9 @@ h2{
     -webkit-line-clamp: 3;
     overflow: hidden;
     cursor: pointer;
+}
+.active-button{
+    border: 1px solid var(--accent);
 }
 /* post detail css */
 #post-detail{
@@ -108,11 +116,26 @@ h2{
     top: -1dvh;
     z-index: 2;
     right: -1dvw;
+    transition: 1s;
 }
 #close-button:hover{
     background-color: var(--close-hover);
 }
-.close-icon{
-    width: 30px;
-    height: 30px;
+/* page changer section css */
+#page-changer{
+    border-bottom: 1px solid var(--text);
+    display: flex;
+    justify-content: end;
+    color: var(--text);
+}
+.page-button{
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+    background-color: var(--bg);
+    border: none;
+    transition: 0.7s;
+}
+.page-button:hover{
+    background-color: var(--accent);
 }

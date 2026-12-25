@@ -4,7 +4,7 @@ const url = "https://dummyjson.com/posts";
 
 // function's
 
-import {renderPostCards , calmpPostBodyAEL} from "./utils.js";
+import {renderPostCards , postCardAELs} from "./utils.js";
 
 // rendering post cards
 
@@ -12,7 +12,7 @@ renderPostCards(url);
 
 // clamped post body add event listener
 
-calmpPostBodyAEL(url)
+postCardAELs(url)
 
 // post detail close button
 
@@ -20,6 +20,8 @@ calmpPostBodyAEL(url)
     const closeButton = document.getElementById("close-button");
     closeButton.addEventListener("click" , ()=>{
         const postDetail = document.getElementById("post-detail");
-        postDetail.classList.add("display-none")
+        postDetail.classList.add("display-none");
+        const postTags = document.getElementById("post-tags");
+        postTags.innerHTML = "";
     });
 }
