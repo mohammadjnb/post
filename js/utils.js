@@ -1,5 +1,9 @@
-export async function getData(url){
+export async function getData(url , page){
     try{
+        const skip = (page - 1) * 30;
+        url = new URL("https://dummyjson.com/posts");
+        url.searchParams.set("skip" , skip);
+        url.searchParams.set("limit" , 30);
         const response = await fetch(url);
         if (!response.ok){
             throw new Error(`HTTP ERROR :${response.status}`);
@@ -27,8 +31,8 @@ function postTagsRender(post ,postTags){
 
 // render post card's function 
 
-export async function renderPostCards(url){
-    const posts = await getData(url);
+export async function renderPostCards(url , page){
+    const posts = await getData(url , page);
     const htmlContainer = document.querySelector("#posts");
     htmlContainer.innerHTML = "";
 

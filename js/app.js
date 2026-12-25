@@ -1,6 +1,6 @@
 // data and variabels
 
-const url = "https://dummyjson.com/posts";
+let url = "https://dummyjson.com/posts";
 
 // function's
 
@@ -8,9 +8,9 @@ import {renderPostCards , postCardAELs} from "./utils.js";
 
 // rendering post cards
 
-renderPostCards(url);
+renderPostCards(url , 1);
 
-// clamped post body add event listener
+// post card buttons add event listener
 
 postCardAELs(url)
 
@@ -23,5 +23,28 @@ postCardAELs(url)
         postDetail.classList.add("display-none");
         const postTags = document.getElementById("post-tags");
         postTags.innerHTML = "";
+    });
+}
+
+// page buttons
+
+{
+    const pageChanger = document.getElementById("page-changer");
+    let page = 1;
+    pageChanger.addEventListener("click" , (event)=>{
+        const pageButton = event.target.closest(".page-button");
+        const pageCount = document.getElementById("page-count");
+        if (!pageButton) return;
+        const postSection = document.getElementById("posts");
+        if(pageButton.id === "ex-page"){
+            if (page === 1) return;
+            page = page - 1;
+        };
+        if(pageButton.id === "next-page"){
+            page = page + 1;
+        };
+        postSection.innerHTML = "";
+        pageCount.textContent = page ;
+        renderPostCards(url , page);
     });
 }
