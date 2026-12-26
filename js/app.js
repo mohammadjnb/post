@@ -1,18 +1,32 @@
 // data and variabels
 
-let url = "https://dummyjson.com/posts";
+let server = "https://dummyjson.com/posts";
+let url = new URL(window.location.href)
 
 // function's
 
-import {renderPostCards , postCardAELs} from "./utils.js";
+import {renderPostCards , postCardAELs , pageFinder} from "./utils.js";
+
+// url set and get params
+
+(function (){
+    let page = pageFinder(url);
+    url.searchParams.set("page", page);
+    history.replaceState({} , "" , url);
+}());
+
 
 // rendering post cards
-
-renderPostCards(url , 1);
+(function (){
+    const page = pageFinder(url)
+    renderPostCards(server , page);
+    const pageCount = document.getElementById("page-count");
+    pageCount.textContent = page ;
+}());
 
 // post card buttons add event listener
 
-postCardAELs(url)
+postCardAELs(server , url);
 
 // post detail close button
 
@@ -28,9 +42,9 @@ postCardAELs(url)
 
 // page buttons
 
-{
+{   
+    let page = pageFinder(url);
     const pageChanger = document.getElementById("page-changer");
-    let page = 1;
     pageChanger.addEventListener("click" , (event)=>{
         const pageButton = event.target.closest(".page-button");
         const pageCount = document.getElementById("page-count");
@@ -45,6 +59,8 @@ postCardAELs(url)
         };
         postSection.innerHTML = "";
         pageCount.textContent = page ;
-        renderPostCards(url , page);
+        renderPostCards(server , page);
+        url.searchParams.set("page", page);
+        history.replaceState({} , "" , url);
     });
 }
