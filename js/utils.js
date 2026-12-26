@@ -42,18 +42,26 @@ function reactionButtonStateChoser (likeID , disLikeID){
     const like = document.getElementById(likeID);
     const disLike = document.getElementById(disLikeID);
     if (like.classList.contains("active-button")){
-        const pageDetailLike = document.getElementById("like-button");
+        const pageDetailLike = document.querySelector("#post-detail .like-button");
         pageDetailLike.classList.add("active-button");
         const likeQuantity = document.getElementById("like-quantity")
         const likeNumber = Number(likeQuantity.textContent) + 1;
         likeQuantity.textContent = likeNumber ;
+    }
+    else{
+        const pageDetailLike = document.querySelector("#post-detail .like-button");
+        pageDetailLike.classList.remove("active-button");
     };
     if (disLike.classList.contains("active-button")){
-        const pageDetaildisLike = document.getElementById("dislike-button")
+        const pageDetaildisLike = document.querySelector("#post-detail .dislike-button")
         pageDetaildisLike.classList.add("active-button")
         const disLikeQuantity = document.getElementById("dislike-quantity")
         const disLikeNumber = Number(disLikeQuantity.textContent) + 1;
         disLikeQuantity.textContent = disLikeNumber ;
+    }
+    else{
+        const pageDetaildisLike = document.querySelector("#post-detail .dislike-button")
+        pageDetaildisLike.classList.remove("active-button")
     };
 };
 
@@ -163,10 +171,14 @@ export async function postCardAELs(url , url2){
             const postTitle = document.getElementById("title");
             const postBodyDetail = document.getElementById("post-body");
             const postTags = document.getElementById("post-tags");
+            const likeButton = document.querySelector("#post-detail .like-button");
+            const disLikeButton = document.querySelector("#post-detail .dislike-button");
             const likeQuantity = document.getElementById("like-quantity");
             const disLikeQuantity = document.getElementById("dislike-quantity");
             const viewQuantity = document.getElementById("view-quantity")
     
+            likeButton.id = `${post.id}-like-button-detail`
+            disLikeButton.id = `${post.id}-dislike-button-detail`
             postTitle.textContent = post.title;
             postBodyDetail.textContent = post.body;
             postTags.innerHTML = "";
@@ -227,5 +239,48 @@ export async function postCardAELs(url , url2){
     });
 };
 
+// post detail buttons add event listener
 
+export function postDetailAEL(){
+    const postDetail = document.getElementById("post-detail");
+    postDetail.addEventListener("click" , (event) =>{
+        const like = event.target.closest(".like-button");
+        const disLike = event.target.closest(".dislike-button");
 
+        if (like){
+            const PostLikeButton = document.getElementById(like.id.replace("-detail" , ""));
+            let postLikes = Number(PostLikeButton.querySelector("p").textContent) ;
+            const likesInPostCard = PostLikeButton.querySelector("p")
+            const likesInPostDetail = like.querySelector("p")
+            if (PostLikeButton.classList.contains("active-button")){
+                PostLikeButton.classList.remove("active-button");
+                like.classList.remove("active-button");
+                postLikes = postLikes - 1;
+                likesInPostCard.textContent = likesInPostDetail.textContent = postLikes ;
+
+            }
+            else{
+                PostLikeButton.classList.add("active-button");
+                like.classList.add("active-button");
+                postLikes = postLikes + 1;
+                likesInPostCard.textContent = likesInPostDetail.textContent = postLikes ;
+            }; 
+        };
+        if (disLike){
+            const postDisLikeButton = document.getElementById(disLike.id.replace("-detail" , ""));
+            let disLikes = Number(disLike.querySelector("p").textContent);
+            if(postDisLikeButton.classList.contains("active-button")){
+                postDisLikeButton.classList.remove("active-button");
+                disLike.classList.remove("active-button");
+                disLikes = disLikes -1 ;
+                postDisLikeButton.querySelector("p").textContent = disLike.querySelector("p").textContent = disLikes ;
+            }
+            else{
+                postDisLikeButton.classList.add("active-button");
+                disLike.classList.add("active-button");
+                disLikes = disLikes + 1 ;
+                postDisLikeButton.querySelector("p").textContent = disLike.querySelector("p").textContent = disLikes ;
+            };
+        };
+    });
+};

@@ -5,7 +5,7 @@ let url = new URL(window.location.href)
 
 // function's
 
-import {renderPostCards , postCardAELs , pageFinder} from "./utils.js";
+import {renderPostCards , postCardAELs , pageFinder , postDetailAEL} from "./utils.js";
 
 // url set and get params
 
@@ -64,3 +64,7 @@ postCardAELs(server , url);
         history.replaceState({} , "" , url);
     });
 }
+
+// post detail section add event listener
+
+postDetailAEL()
