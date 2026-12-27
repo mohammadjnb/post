@@ -49,9 +49,13 @@ postCardAELs(server , url);
         const pageButton = event.target.closest(".page-button");
         const pageCount = document.getElementById("page-count");
         const data = JSON.parse(localStorage.getItem("data"));
-        const totalPage = Math.ceil(data.total/30); 
+        const totalPage = Math.ceil(data.total/30);
         if (!pageButton) return;
+        const postDetail = document.getElementById("post-detail"); 
         const postSection = document.getElementById("posts");
+        if (!postDetail.classList.contains("display-none")){
+            postDetail.classList.add("display-none")
+        };
         if(pageButton.id === "ex-page"){
             if (page === 1) return;
             page = page - 1;

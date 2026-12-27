@@ -12,7 +12,6 @@ export async function getData(url , page){
     
         const data = await response.json();
         localStorage.setItem("data" , JSON.stringify(data));
-        console.log(data)
         return data.posts ;
     }
     catch(error){
