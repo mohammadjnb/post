@@ -58,6 +58,10 @@ body{
 }
 h2{
     color: var(--title);
+    font-size: 20px;
+}
+.post-body{
+    line-height: 36px;
 }
 .post-reaction,
 .post-views{
@@ -138,4 +142,25 @@ h2{
 }
 .page-button:hover{
     background-color: var(--accent);
+}
+
+/* responsive css */
+
+@media (max-width:900px) {
+    #posts{
+        grid-template-columns: 1fr;
+    }
+    #post-detail{
+        width: 80dvw;
+        left: 10dvw;
+    }
+}
+@media (max-width:400px) {
+    .post-card{
+        flex-direction: column;
+    }
+    .post-reaction{
+        flex-direction: row;
+        justify-content: space-between;
+    }
 }

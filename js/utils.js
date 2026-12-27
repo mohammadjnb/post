@@ -11,6 +11,7 @@ export async function getData(url , page){
         };
     
         const data = await response.json();
+        localStorage.setItem("data" , JSON.stringify(data));
         console.log(data)
         return data.posts ;
     }
@@ -34,6 +35,18 @@ function postTagsRender(post ,postTags){
 export function pageFinder(url2){
     const page = Number(url2.searchParams.get("page")) || 1;
     return page ; 
+};
+
+// reaction buttons state changer
+
+function reactionButtonsStateChanger(button){
+    if (button.classList.contains("active-button")){
+        const buttonPost = document.getElementById(button.id.replace("-detail" , ""));
+        button.classList.remove("active-button");
+        buttonPost.classList.remove("active-button");
+        let buttonNumber = Number(button.querySelector("p").textContent) - 1;
+        buttonPost.querySelector("p").textContent = button.querySelector("p").textContent = buttonNumber;
+    };
 };
 
 // reaction buttons state choser 
@@ -146,9 +159,9 @@ export async function renderPostCards(url , page){
 
 // post finder 
 
-async function postFinder(url , selector , id , page){
-    const posts = await getData(url , page);
-    const post = posts.find((post)=> {
+async function postFinder(selector , id){
+    const data = JSON.parse(localStorage.getItem("data"))
+    const post = data.posts.find((post)=> {
         return post.id + id === selector;
     });
     return post;
@@ -164,7 +177,7 @@ export async function postCardAELs(url , url2){
         const disLike = event.target.closest(".dislike-button");
         if (postBody){
             const page = pageFinder(url2)
-            const post = await postFinder(url , postBody.id , "-post-body" ,page);
+            const post = await postFinder(postBody.id , "-post-body");
             const postDetail = document.getElementById("post-detail");
             postDetail.classList.remove("display-none")
             
@@ -257,13 +270,16 @@ export function postDetailAEL(){
                 like.classList.remove("active-button");
                 postLikes = postLikes - 1;
                 likesInPostCard.textContent = likesInPostDetail.textContent = postLikes ;
-
+                const disLike = document.getElementById(like.id.replace("like-button-detail" , "dislike-button-detail"));
+                reactionButtonsStateChanger(disLike);
             }
             else{
                 PostLikeButton.classList.add("active-button");
                 like.classList.add("active-button");
                 postLikes = postLikes + 1;
                 likesInPostCard.textContent = likesInPostDetail.textContent = postLikes ;
+                const disLike = document.getElementById(like.id.replace("like-button-detail" , "dislike-button-detail"));
+                reactionButtonsStateChanger(disLike);
             }; 
         };
         if (disLike){
@@ -274,12 +290,16 @@ export function postDetailAEL(){
                 disLike.classList.remove("active-button");
                 disLikes = disLikes -1 ;
                 postDisLikeButton.querySelector("p").textContent = disLike.querySelector("p").textContent = disLikes ;
+                const like = document.getElementById(disLike.id.replace("dislike-button-detail" , "like-button-detail"));
+                reactionButtonsStateChanger(like);
             }
             else{
                 postDisLikeButton.classList.add("active-button");
                 disLike.classList.add("active-button");
                 disLikes = disLikes + 1 ;
                 postDisLikeButton.querySelector("p").textContent = disLike.querySelector("p").textContent = disLikes ;
+                const like = document.getElementById(disLike.id.replace("dislike-button-detail" , "like-button-detail"));
+                reactionButtonsStateChanger(like);
             };
         };
     });

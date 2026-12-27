@@ -48,6 +48,8 @@ postCardAELs(server , url);
     pageChanger.addEventListener("click" , (event)=>{
         const pageButton = event.target.closest(".page-button");
         const pageCount = document.getElementById("page-count");
+        const data = JSON.parse(localStorage.getItem("data"));
+        const totalPage = Math.ceil(data.total/30); 
         if (!pageButton) return;
         const postSection = document.getElementById("posts");
         if(pageButton.id === "ex-page"){
@@ -55,7 +57,12 @@ postCardAELs(server , url);
             page = page - 1;
         };
         if(pageButton.id === "next-page"){
-            page = page + 1;
+            if (totalPage <= page){
+                return;
+            }
+            else{
+                page = page + 1;
+            }
         };
         postSection.innerHTML = "";
         pageCount.textContent = page ;
